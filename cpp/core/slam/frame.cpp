@@ -471,6 +471,7 @@ size_t FrameBase::hash() const { return std::hash<int>{}(id); }
 // Static member definitions for Frame
 bool Frame::is_store_imgs = false;
 bool Frame::is_compute_median_depth = false;
+bool Frame::is_serialize_imgs = true;
 
 void Frame::copy_from(const Frame &other) {
 

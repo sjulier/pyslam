@@ -204,6 +204,7 @@ class Frame : public FrameBase, public inheritable_enable_shared_from_this<Frame
     static bool is_store_imgs;           // to store images when needed for debugging or
                                          // processing purposes
     static bool is_compute_median_depth; // to compute median depth when needed
+    static bool is_serialize_imgs;       // to_json writes the images (Parameters.kMapSaveImages)
 
   public:
     // Frame data

@@ -352,6 +352,7 @@ class FrameBase(object):
 class Frame(FrameBase):
     is_store_imgs = False  # to store images when needed for debugging or processing purposes
     is_compute_median_depth = False  # to compute median depth when needed
+    is_serialize_imgs = True  # to_json writes the images (Parameters.kMapSaveImages)
     feature_detect_and_compute_callback = None  # symmetric to C++
     feature_detect_and_compute_right_callback = None  # symmetric to C++
 
@@ -658,6 +659,11 @@ class Frame(FrameBase):
         self._lock_features = Lock()
 
     def to_json(self):
+        def img_json(img):
+            if Frame.is_serialize_imgs and img is not None:
+                return NumpyB64Json.numpy_to_json(img)
+            return None
+
         ret = {
             "id": int(self.id),
             "timestamp": float(self.timestamp),
@@ -705,27 +711,14 @@ class Frame(FrameBase):
                 self.outliers.astype(bool).tolist() if self.outliers is not None else None
             ),
             "kf_ref": self.kf_ref.id if self.kf_ref is not None else -1,
-            "img": (NumpyB64Json.numpy_to_json(self.img) if self.img is not None else None),
-            "depth_img": (
-                NumpyB64Json.numpy_to_json(self.depth_img) if self.depth_img is not None else None
-            ),
-            "img_right": (
-                NumpyB64Json.numpy_to_json(self.img_right) if self.img_right is not None else None
-            ),
-            "semantic_img": (
-                NumpyB64Json.numpy_to_json(self.semantic_img)
-                if self.semantic_img is not None
-                else None
-            ),
-            "semantic_instances_img": (
-                NumpyB64Json.numpy_to_json(self.semantic_instances_img)
-                if self.semantic_instances_img is not None
-                else None
-            ),
-            "mask": (NumpyB64Json.numpy_to_json(self.mask) if self.mask is not None else None),
-            "mask_right": (
-                NumpyB64Json.numpy_to_json(self.mask_right) if self.mask_right is not None else None
-            ),
+            # images: null when Frame.is_serialize_imgs is off
+            "img": img_json(self.img),
+            "depth_img": img_json(self.depth_img),
+            "img_right": img_json(self.img_right),
+            "semantic_img": img_json(self.semantic_img),
+            "semantic_instances_img": img_json(self.semantic_instances_img),
+            "mask": img_json(self.mask),
+            "mask_right": img_json(self.mask_right),
         }
         return ret
 
