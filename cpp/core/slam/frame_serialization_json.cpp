@@ -199,14 +199,15 @@ std::string Frame::to_json() const {
         // Reference keyframe
         j["kf_ref"] = kf_ref ? kf_ref->id : -1;
 
-        // Images - convert cv::Mat to base64 encoded JSON
-        if (!img.empty()) {
+        // Images - convert cv::Mat to base64 encoded JSON (null when is_serialize_imgs is off)
+        const bool imgs = Frame::is_serialize_imgs;
+        if (imgs && !img.empty()) {
             j["img"] = cv_mat_to_json(img);
         } else {
             j["img"] = nullptr;
         }
 
-        if (!depth_img.empty()) {
+        if (imgs && !depth_img.empty()) {
             // Ensure depth is stored as float32 (meters). If depth is not float32,
             // apply camera depth_factor when available.
             if (depth_img.depth() == CV_32F) {
@@ -224,29 +225,29 @@ std::string Frame::to_json() const {
             j["depth_img"] = nullptr;
         }
 
-        if (!img_right.empty()) {
+        if (imgs && !img_right.empty()) {
             j["img_right"] = cv_mat_to_json(img_right);
         } else {
             j["img_right"] = nullptr;
         }
 
-        if (!semantic_img.empty()) {
+        if (imgs && !semantic_img.empty()) {
             j["semantic_img"] = cv_mat_to_json(semantic_img);
         } else {
             j["semantic_img"] = nullptr;
         }
-        if (!semantic_instances_img.empty()) {
+        if (imgs && !semantic_instances_img.empty()) {
             j["semantic_instances_img"] = cv_mat_to_json(semantic_instances_img);
         } else {
             j["semantic_instances_img"] = nullptr;
         }
 
-        if (!mask.empty()) {
+        if (imgs && !mask.empty()) {
             j["mask"] = cv_mat_to_json(mask);
         } else {
             j["mask"] = nullptr;
         }
-        if (!mask_right.empty()) {
+        if (imgs && !mask_right.empty()) {
             j["mask_right"] = cv_mat_to_json(mask_right);
         } else {
             j["mask_right"] = nullptr;

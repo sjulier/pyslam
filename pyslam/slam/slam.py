@@ -353,6 +353,7 @@ class Slam(object):
         map_out_json = {}  # single output map state json: map + frontend config + backend config
         config_out_json = {}  # let's put redundant human readable config info here
 
+        Frame.is_serialize_imgs = Parameters.kMapSaveImages
         map_json = self.map.to_json()
         feature_tracker_config_json = SerializationJSON.serialize(self.feature_tracker_config)
         loop_detector_config_json = SerializationJSON.serialize(self.loop_detector_config)
@@ -510,7 +511,8 @@ class Slam(object):
             else:
                 self.map.from_json(map_json)
             print(f"SLAM: map loaded")
-            self.local_mapping.start()
+            if Parameters.kLocalMappingOnSeparateThread:  # as in __init__ (and the C++ Slam)
+                self.local_mapping.start()
 
         # check if current set camera is the same as the one stored in the map
         num_keyframes = len(self.map.keyframes) if self.map is not None else 0
@@ -535,6 +537,7 @@ class Slam(object):
 
     def save_map(self, path):
         Printer.green(f"\nSLAM: saving the map into {path}...")
+        Frame.is_serialize_imgs = Parameters.kMapSaveImages
         self.map.save(path)
 
     def load_map(self, path):

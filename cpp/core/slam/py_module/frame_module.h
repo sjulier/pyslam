@@ -433,6 +433,7 @@ void bind_frame(py::module &m) {
              })
         .def_readwrite_static("is_store_imgs", &pyslam::Frame::is_store_imgs)
         .def_readwrite_static("is_compute_median_depth", &pyslam::Frame::is_compute_median_depth)
+        .def_readwrite_static("is_serialize_imgs", &pyslam::Frame::is_serialize_imgs)
         .def_readwrite("is_keyframe", &pyslam::Frame::is_keyframe)
         //.def_readwrite("kps", &pyslam::Frame::kps)
         DEFINE_EIGEN_ZERO_COPY_PROPERTY(pyslam::Frame, kps, pyslam::MatNx2f, "kps")

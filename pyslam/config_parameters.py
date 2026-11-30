@@ -337,6 +337,15 @@ class Parameters:
     kDenseMappingDtypeTriangles = "uint32"
 
     # ================================================================
+    # Map saving
+    # ================================================================
+    # False: saved frames and keyframes keep no images (colour, depth, right, semantic, mask), which
+    # makes map.json far smaller. A reloaded map still relocalizes and maps, but cannot rebuild the
+    # dense/volumetric reconstruction of its old keyframes. (The loop-closing state keeps its own
+    # kf_image_map.pkl.)
+    kMapSaveImages = True
+
+    # ================================================================
     # Volumetric Integration
     # ================================================================
     kDoVolumetricIntegration = False  # To enable/disable volumetric integration (dense mapping)

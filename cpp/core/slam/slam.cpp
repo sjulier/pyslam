@@ -612,6 +612,10 @@ void Slam::save_system_state(const std::string &path) {
     }
     std::this_thread::sleep_for(std::chrono::seconds(1));
     std::filesystem::create_directories(path);
+    const py::object params =
+        py::module_::import("pyslam.config_parameters").attr("Parameters");
+    Frame::is_serialize_imgs = !py::hasattr(params, "kMapSaveImages") ||
+                               py::cast<bool>(params.attr("kMapSaveImages"));
     py::module_ ser = py::module_::import("pyslam.utilities.serialization");
     py::object serialize = ser.attr("SerializationJSON").attr("serialize");
     py::dict map_out;
